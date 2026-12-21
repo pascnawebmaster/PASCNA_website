@@ -974,21 +974,29 @@ footer a.social.google {
 }
 
 .listing ul {
-padding: 0;
+  /* 24px top/bottom, 20px left/right */
+  margin: 24px 20px; 
+  
+  /* Keep your left padding for the square bullets */
+  padding: 0 0 0 20px; 
+  
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px 24px;
+  box-sizing: border-box;
 }
 
+
 .listing ul ul {
-    display: block;
+  display: block;
   list-style: circle;
   padding-left: 20px;
   margin-top: 5px;
 }
 
 .listing ul li {
-	list-style: square;
+  list-style: square;
+  min-width: 0; /* Allows text to wrap properly inside grid cells */
 }
 
 .listing h3 {
@@ -1001,9 +1009,10 @@ font-size: 32px;
       content: none;
     }
 
-/*
-.solid-section {
-  background-color: #1e293b; 
-  color: #ffffff;            
-  padding: 40px 20px;    
-}*/
+.listing .subtitle {
+  margin: 0 20px 0 20px; /* top | right | bottom | left */
+}
+
+.listing h2 {
+  margin: 0 20px 24px 20px; /* top | right | bottom | left */
+}
